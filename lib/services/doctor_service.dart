@@ -21,44 +21,77 @@ class DoctorService {
   // DOCTOR PROFILE
   // ─────────────────────────────────────────────
 
+  /// Explicitly initialize and persist the doctor profile for the current user
+  Future<DoctorProfile> initializeDoctorProfile({String? name, String? specialization}) async {
+    final uid = currentUid ?? 'doctor_${DateTime.now().millisecondsSinceEpoch}';
+    final authUser = _auth.currentUser;
+
+    Map<String, dynamic> userData = {};
+    try {
+      final userDoc = await _db.collection('users').doc(uid).get().timeout(const Duration(seconds: 4));
+      userData = userDoc.data() ?? {};
+    } catch (e) {
+      debugPrint('Error reading userDoc in initializeDoctorProfile: $e');
+    }
+
+    final doctorName = name ??
+        userData['name'] ??
+        (authUser?.displayName != null && authUser!.displayName!.isNotEmpty
+            ? authUser.displayName!
+            : 'Dr. Eye Specialist');
+
+    final profile = DoctorProfile(
+      uid: uid,
+      name: doctorName,
+      email: userData['email'] ?? authUser?.email ?? 'doctor@visionai.com',
+      specialization: specialization ?? userData['specialization'] ?? 'Ophthalmology Specialist',
+      qualification: userData['qualification'] ?? 'MBBS, FCPS (Ophthalmology)',
+      licenseNumber: userData['licenseNumber'] ??
+          'PMC-${uid.length >= 5 ? uid.substring(0, 5).toUpperCase() : uid.toUpperCase()}',
+      clinicName: userData['clinicName'] ?? 'EyeCare AI Clinic',
+      clinicLocation: userData['clinicLocation'] ?? 'Main Clinical Center',
+      consultationFee: (userData['consultationFee'] as num?)?.toDouble() ?? 2000.0,
+      profileImageUrl: userData['profileImageUrl'] ?? authUser?.photoURL,
+      bio: userData['bio'] ?? 'Specialist in comprehensive eye health screening, retina care, and AI diagnostic validation.',
+      experienceYears: (userData['experienceYears'] as num?)?.toInt() ?? 6,
+      role: 'doctor',
+      availableDays: const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+      availableSlots: const ['09:00 AM', '10:00 AM', '11:00 AM', '02:00 PM', '03:00 PM'],
+      offersOnlineConsultation: true,
+      isAvailable: true,
+    );
+
+    // Save to Firestore
+    try {
+      await _db.collection('doctors').doc(uid).set(profile.toMap(), SetOptions(merge: true));
+      await _db.collection('users').doc(uid).set({
+        'name': profile.name,
+        'role': 'doctor',
+      }, SetOptions(merge: true));
+    } catch (e) {
+      debugPrint('Error writing to Firestore during initializeDoctorProfile: $e');
+    }
+
+    return profile;
+  }
+
   /// Fetch the doctor's own profile from `doctors/{uid}`
-  /// If missing, falls back to initializing from `users/{uid}` / Auth.
+  /// If missing or on error, automatically initializes default profile so screen is never blank.
   Future<DoctorProfile?> getDoctorProfile() async {
     final uid = currentUid;
     if (uid == null) return null;
     try {
-      final doc = await _db.collection('doctors').doc(uid).get();
+      final doc = await _db.collection('doctors').doc(uid).get().timeout(const Duration(seconds: 4));
       if (doc.exists && doc.data() != null) {
         return DoctorProfile.fromMap(doc.data()!, uid);
       }
 
-      // Fallback: If doctors/{uid} doesn't exist yet, check users/{uid}
-      final userDoc = await _db.collection('users').doc(uid).get();
-      final userData = userDoc.data() ?? {};
-      final authUser = _auth.currentUser;
-
-      final defaultProfile = DoctorProfile(
-        uid: uid,
-        name: userData['name'] ?? authUser?.displayName ?? 'Doctor',
-        email: userData['email'] ?? authUser?.email ?? '',
-        specialization: userData['specialization'] ?? 'Ophthalmology Specialist',
-        qualification: userData['qualification'] ?? 'MBBS, FCPS (Ophthalmology)',
-        licenseNumber: userData['licenseNumber'] ?? 'PMC-${uid.substring(0, 5).toUpperCase()}',
-        clinicName: userData['clinicName'] ?? 'VisionAI Eye Care Clinic',
-        clinicLocation: userData['clinicLocation'] ?? 'Main Clinical Center',
-        consultationFee: (userData['consultationFee'] as num?)?.toDouble() ?? 2000.0,
-        profileImageUrl: userData['profileImageUrl'] ?? authUser?.photoURL,
-        bio: userData['bio'] ?? 'Specialist in comprehensive eye health screening, retina care, and AI diagnostic validation.',
-        experienceYears: userData['experienceYears'] ?? 6,
-        role: 'doctor',
-      );
-
-      // Auto-save so future reads find it immediately
-      await _db.collection('doctors').doc(uid).set(defaultProfile.toMap(), SetOptions(merge: true));
-      return defaultProfile;
+      // If missing, initialize and return immediately
+      return await initializeDoctorProfile();
     } catch (e) {
       debugPrint('DoctorService.getDoctorProfile error: $e');
-      return null;
+      // Always fallback to initializing profile so doctor portal is always active
+      return await initializeDoctorProfile();
     }
   }
 

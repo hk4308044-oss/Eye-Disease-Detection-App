@@ -14,7 +14,7 @@ class _OnboardingCarouselState extends State<OnboardingCarousel> {
 
   final List<Map<String, String>> _pages = [
     {
-      "title": "AI-Powered Screening",
+      "title": "Eye Disease Detection",
       "description": "Analyze an eye image using intelligent AI technology for quick preliminary assessment."
     },
     {
@@ -86,23 +86,45 @@ class _OnboardingCarouselState extends State<OnboardingCarousel> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                        Container(
-                          width: 250,
-                          height: 250,
-                          decoration: BoxDecoration(
-                            color: colorScheme.secondary.withValues(alpha: 0.1),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            index == 0 
-                                ? Icons.remove_red_eye_outlined
-                                : index == 1
-                                    ? Icons.auto_graph
-                                    : Icons.person_search,
-                            size: 100,
-                            color: colorScheme.secondary,
-                          ),
-                        ),
+                        index == 0
+                            ? SizedBox(
+                                width: 250,
+                                height: 250,
+                                child: Image.asset(
+                                  'assets/images/app_logo.png',
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Container(
+                                      width: 250,
+                                      height: 250,
+                                      decoration: BoxDecoration(
+                                        color: colorScheme.secondary.withValues(alpha: 0.1),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Icon(
+                                        Icons.remove_red_eye_outlined,
+                                        size: 100,
+                                        color: colorScheme.secondary,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              )
+                            : Container(
+                                width: 250,
+                                height: 250,
+                                decoration: BoxDecoration(
+                                  color: colorScheme.secondary.withValues(alpha: 0.1),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  index == 1
+                                      ? Icons.auto_graph
+                                      : Icons.person_search,
+                                  size: 100,
+                                  color: colorScheme.secondary,
+                                ),
+                              ),
                         const SizedBox(height: 64),
                         Text(
                           _pages[index]["title"]!,

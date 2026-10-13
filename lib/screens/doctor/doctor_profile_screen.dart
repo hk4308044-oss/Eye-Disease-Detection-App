@@ -935,6 +935,18 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
+              icon: const Icon(Icons.person_add_alt_1),
+              label: const Text('Initialize Doctor Profile Now'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppTheme.primaryTeal,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              onPressed: _initializeProfile,
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
               icon: const Icon(Icons.refresh),
               label: const Text('Retry Loading Profile'),
               onPressed: _loadProfile,
@@ -953,6 +965,34 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _initializeProfile() async {
+    setState(() => _isLoading = true);
+    try {
+      final profile = await _service.initializeDoctorProfile();
+      if (mounted) {
+        setState(() {
+          _profile = profile;
+          _isLoading = false;
+          _fillControllers(profile);
+        });
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Doctor profile initialized successfully!'),
+          backgroundColor: AppTheme.statusGreen,
+          behavior: SnackBarBehavior.floating,
+        ));
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('Initialization failed: $e'),
+          backgroundColor: AppTheme.statusRed,
+          behavior: SnackBarBehavior.floating,
+        ));
+      }
+    }
   }
 
   Future<void> _confirmSignOut() async {

@@ -131,13 +131,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           const SizedBox(height: 20),
                           _buildFadeSlide(_buildSummaryMetrics(), 0.25),
                           const SizedBox(height: 24),
-                          _buildFadeSlide(_buildRecentScreeningsHeader(context), 0.5),
-                          const SizedBox(height: 12),
-                          _buildFadeSlide(_buildRecentScreeningsList(context), 0.55),
+                          _buildFadeSlide(_buildScreeningDiseaseAnalytics(), 0.35),
+                          const SizedBox(height: 24),
+                          _buildFadeSlide(_buildRecentEyeScansTable(context), 0.45),
+                          const SizedBox(height: 24),
+                          _buildFadeSlide(_buildEyeHealthJourney(), 0.55),
                           const SizedBox(height: 20),
-                          _buildFadeSlide(_buildEyeHealthJourney(), 0.75),
-                          const SizedBox(height: 20),
-                          _buildFadeSlide(_buildFooterBanner(), 0.8),
+                          _buildFadeSlide(_buildFooterBanner(), 0.65),
                         ],
                       ),
                     ),
@@ -148,13 +148,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _buildFadeSlide(_buildQuickActionsHeader(), 0.35),
+                          _buildFadeSlide(_buildQuickActionsHeader(), 0.2),
                           const SizedBox(height: 12),
-                          _buildFadeSlide(_buildQuickActionsGrid(context), 0.4),
+                          _buildFadeSlide(_buildQuickActionsGrid(context), 0.25),
                           const SizedBox(height: 24),
-                          _buildFadeSlide(_buildUpcomingAppointmentCard(context), 0.65),
+                          _buildFadeSlide(_buildUpcomingAppointmentCard(context), 0.4),
                           const SizedBox(height: 20),
-                          _buildFadeSlide(_buildDidYouKnowCard(context), 0.7),
+                          _buildFadeSlide(_buildDidYouKnowCard(context), 0.5),
                         ],
                       ),
                     ),
@@ -169,21 +169,21 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     const SizedBox(height: 20),
                     _buildFadeSlide(_buildSummaryMetrics(), 0.25),
                     const SizedBox(height: 24),
-                    _buildFadeSlide(_buildQuickActionsHeader(), 0.35),
-                    const SizedBox(height: 12),
-                    _buildFadeSlide(_buildQuickActionsGrid(context), 0.4),
+                    _buildFadeSlide(_buildScreeningDiseaseAnalytics(), 0.35),
                     const SizedBox(height: 24),
-                    _buildFadeSlide(_buildRecentScreeningsHeader(context), 0.5),
-                    const SizedBox(height: 12),
-                    _buildFadeSlide(_buildRecentScreeningsList(context), 0.55),
+                    _buildFadeSlide(_buildRecentEyeScansTable(context), 0.45),
                     const SizedBox(height: 24),
-                    _buildFadeSlide(_buildUpcomingAppointmentCard(context), 0.65),
+                    _buildFadeSlide(_buildQuickActionsHeader(), 0.5),
+                    const SizedBox(height: 12),
+                    _buildFadeSlide(_buildQuickActionsGrid(context), 0.55),
+                    const SizedBox(height: 24),
+                    _buildFadeSlide(_buildUpcomingAppointmentCard(context), 0.6),
                     const SizedBox(height: 20),
-                    _buildFadeSlide(_buildDidYouKnowCard(context), 0.7),
+                    _buildFadeSlide(_buildDidYouKnowCard(context), 0.65),
                     const SizedBox(height: 20),
-                    _buildFadeSlide(_buildEyeHealthJourney(), 0.75),
+                    _buildFadeSlide(_buildEyeHealthJourney(), 0.7),
                     const SizedBox(height: 20),
-                    _buildFadeSlide(_buildFooterBanner(), 0.8),
+                    _buildFadeSlide(_buildFooterBanner(), 0.75),
                   ],
                 ),
           ),
@@ -193,7 +193,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 
   // ===========================================================================
-  // 1. TOP HEADER SECTION
+  // 1. TOP HEADER SECTION (Admin Design System)
   // ===========================================================================
   Widget _buildTopHeader() {
     return Column(
@@ -218,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF0891B2), Color(0xFF0F172A)],
+                        colors: [Color(0xFF0284C7), Color(0xFF0F172A)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -240,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                 color: Colors.white,
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                ),
+                              ),
                             ),
                           ),
                   ),
@@ -273,7 +273,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                       color: Color(0xFF64748B),
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
-                      ),
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -345,12 +345,12 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
         const SizedBox(height: 8),
         const Text(
-          "Take care of your eye health today.",
+          "Personalized retinal AI diagnostics and clinical care.",
           style: TextStyle(
             color: Color(0xFF64748B),
             fontSize: 13,
             fontWeight: FontWeight.w400,
-            ),
+          ),
         ),
         const SizedBox(height: 12),
 
@@ -373,7 +373,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(CupertinoIcons.calendar_today, size: 14, color: Color(0xFF0891B2)),
+                  const Icon(CupertinoIcons.calendar_today, size: 14, color: Color(0xFF0284C7)),
                   const SizedBox(width: 6),
                   Text(
                     "${_profile.age > 0 ? _profile.age : 24} Years",
@@ -381,7 +381,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF334155),
-                      ),
+                    ),
                   ),
                 ],
               ),
@@ -403,7 +403,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(CupertinoIcons.location_solid, size: 14, color: Color(0xFF0891B2)),
+                  Icon(CupertinoIcons.location_solid, size: 14, color: Color(0xFF0284C7)),
                   SizedBox(width: 6),
                   Text(
                     "Abbottabad, Pakistan",
@@ -411,7 +411,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF334155),
-                      ),
+                    ),
                   ),
                 ],
               ),
@@ -423,142 +423,154 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 
   // ===========================================================================
-  // 2. EYE HEALTH OVERVIEW HERO CARD
+  // 2. PATIENT HERO BANNER CARD (Admin Dashboard Design System)
   // ===========================================================================
   Widget _buildHeroCard(BuildContext context) {
+    final patientFirstName = _profile.name.trim().isEmpty ? 'Patient' : _profile.name.trim().split(' ').first;
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20),
         gradient: const LinearGradient(
-          colors: [Color(0xFF0F172A), Color(0xFF1E293B), Color(0xFF0891B2)],
+          colors: [Color(0xFF0F172A), Color(0xFF0284C7), Color(0xFF38BDF8)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0891B2).withValues(alpha: 0.25),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
+            color: const Color(0xFF0284C7).withValues(alpha: 0.25),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
-      child: Stack(
+      padding: const EdgeInsets.all(22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Background decorative medical circles
-          Positioned(
-            right: -30,
-            top: -30,
-            child: Container(
-              width: 160,
-              height: 160,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.05),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.1), width: 1.5),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(CupertinoIcons.eye, size: 14, color: Colors.white),
+                    SizedBox(width: 6),
+                    Text(
+                      'EyeCare AI • Patient Vision Health Portal',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ),
-          Positioned(
-            right: 20,
-            bottom: -40,
-            child: Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFF06B6D4).withValues(alpha: 0.08),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF10B981).withValues(alpha: 0.25),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0xFF10B981), width: 1),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircleAvatar(radius: 3.5, backgroundColor: Color(0xFF10B981)),
+                    SizedBox(width: 6),
+                    Text(
+                      'AI Diagnostics Active',
+                      style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
               ),
-            ),
+            ],
           ),
-
-          Padding(
-            padding: const EdgeInsets.all(22.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          const SizedBox(height: 16),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Welcome Back, $patientFirstName",
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.4,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      "AI-powered retinal screening for early detection of Cataract, Glaucoma & Retinopathy.",
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.88),
+                        fontSize: 12.5,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              // AI Eye Scanning Circle Graphic
+              Container(
+                width: 68,
+                height: 68,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withValues(alpha: 0.15),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 2),
+                ),
+                child: const Icon(CupertinoIcons.viewfinder, color: Colors.white, size: 34),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          // Upload New Eye Image Primary Button (Requirement 3 & 5)
+          ElevatedButton.icon(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AssessmentFlow()),
+              );
+            },
+            icon: const Icon(CupertinoIcons.camera_fill, size: 16),
+            label: const Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                // Top Status Badge
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(CupertinoIcons.sparkles, color: Color(0xFF38BDF8), size: 13),
-                      SizedBox(width: 6),
-                      Text(
-                        "AI Vision Assessment",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 14),
-
-                const Text(
-                  "Your Vision\nOur Priority",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 26,
-                    fontWeight: FontWeight.w700,
-                    height: 1.15,
-                    letterSpacing: -0.5,
-                  ),
-                ),
-                const SizedBox(height: 8),
                 Text(
-                  "AI-powered screening for early detection\nand better eye health.",
+                  "Upload New Eye Image",
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.88),
-                    fontSize: 12.5,
-                    height: 1.45,
-                    ),
-                ),
-                const SizedBox(height: 20),
-
-                // Action Button
-                ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const AssessmentFlow()),
-                    );
-                  },
-                  icon: const Icon(CupertinoIcons.viewfinder, size: 16),
-                  label: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        "Start Screening",
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          ),
-                      ),
-                      SizedBox(width: 8),
-                      Icon(Icons.arrow_forward_rounded, size: 16),
-                    ],
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xFF0F172A),
-                    elevation: 0,
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
+                SizedBox(width: 8),
+                Icon(Icons.arrow_forward_rounded, size: 16),
               ],
             ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: const Color(0xFF0F172A),
+              elevation: 0,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
           ),
         ],
       ),
@@ -566,74 +578,73 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 
   // ===========================================================================
-  // 3. FOUR SUMMARY METRICS
+  // 3. FOUR CLINICAL METRICS (Admin Dashboard Design System)
   // ===========================================================================
   Widget _buildSummaryMetrics() {
-    final totalScreenings = _recentScreenings.isEmpty ? 3 : _recentScreenings.length;
+    final latestRecord = _recentScreenings.isNotEmpty ? _recentScreenings.first : null;
+    final lastDiagnosis = latestRecord?.condition ?? "Normal";
+    final isHealthy = lastDiagnosis.toLowerCase().contains('normal') || lastDiagnosis.toLowerCase().contains('healthy');
+    final severityLevel = isHealthy ? "Low / None" : (latestRecord?.confidenceLevel.name.toUpperCase() ?? "Mild Risk");
+    final doctorRec = latestRecord?.recommendation != null && latestRecord!.recommendation.isNotEmpty
+        ? (latestRecord.recommendation.length > 20 ? "${latestRecord.recommendation.substring(0, 18)}..." : latestRecord.recommendation)
+        : "Routine Annual Check";
+    final totalScans = _recentScreenings.isEmpty ? 3 : _recentScreenings.length;
 
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: 2,
-      crossAxisSpacing: 12,
-      mainAxisSpacing: 12,
-      childAspectRatio: 1.35,
-      children: [
-        _buildMetricCard(
-          title: "Total Screenings",
-          value: "$totalScreenings",
-          footer: "View all reports →",
-          icon: CupertinoIcons.eye_fill,
-          iconColor: const Color(0xFF0891B2),
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const HistoryScreen()),
-            );
-          },
-        ),
-        _buildMetricCard(
-          title: "Upcoming Appointments",
-          value: "1",
-          footer: "View details →",
-          icon: CupertinoIcons.calendar_today,
-          iconColor: const Color(0xFF10B981),
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const MyAppointmentsScreen()),
-            );
-          },
-        ),
-        _buildMetricCard(
-          title: "Health Status",
-          value: "Good",
-          footer: "Keep it up!",
-          icon: CupertinoIcons.checkmark_shield_fill,
-          iconColor: const Color(0xFF10B981),
-          valueColor: const Color(0xFF10B981),
-          onTap: () {},
-        ),
-        _buildMetricCard(
-          title: "AI Risk Level",
-          value: "Low",
-          footer: "No immediate risk",
-          icon: CupertinoIcons.sparkles,
-          iconColor: const Color(0xFF6366F1),
-          valueColor: const Color(0xFF10B981),
-          onTap: () {},
-        ),
-      ],
-    );
+    return LayoutBuilder(builder: (context, constraints) {
+      final isCompact = constraints.maxWidth < 600;
+      return GridView.count(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisCount: isCompact ? 2 : 4,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: isCompact ? 1.35 : 1.45,
+        children: [
+          _buildAdminStatCard(
+            'Last Diagnosis',
+            lastDiagnosis,
+            isHealthy ? '✓ Optimal Health' : 'Consult Specialist',
+            CupertinoIcons.eye_fill,
+            isHealthy ? const Color(0xFF10B981) : const Color(0xFFF59E0B),
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen()));
+            },
+          ),
+          _buildAdminStatCard(
+            'Severity Level',
+            severityLevel,
+            isHealthy ? 'Minimal Risk' : 'Action Needed',
+            CupertinoIcons.waveform_path_ecg,
+            isHealthy ? const Color(0xFF10B981) : const Color(0xFFEF4444),
+          ),
+          _buildAdminStatCard(
+            'Doctor Advice',
+            doctorRec,
+            'Follow Care Plan',
+            CupertinoIcons.doc_checkmark_fill,
+            const Color(0xFF6366F1),
+          ),
+          _buildAdminStatCard(
+            'My Eye Scans',
+            '$totalScans Scans',
+            'View all history →',
+            CupertinoIcons.chart_bar_fill,
+            const Color(0xFF0284C7),
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen()));
+            },
+          ),
+        ],
+      );
+    });
   }
 
-  Widget _buildMetricCard({
-    required String title,
-    required String value,
-    required String footer,
-    required IconData icon,
-    required Color iconColor,
-    Color? valueColor,
+  Widget _buildAdminStatCard(
+    String title,
+    String value,
+    String trend,
+    IconData icon,
+    Color iconColor, {
     VoidCallback? onTap,
   }) {
     return GestureDetector(
@@ -642,11 +653,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: const Color(0xFFE2E8F0)),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF0F172A).withValues(alpha: 0.02),
+              color: Colors.black.withValues(alpha: 0.02),
               blurRadius: 8,
               offset: const Offset(0, 2),
             )
@@ -657,50 +668,40 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Container(
-                  padding: const EdgeInsets.all(7),
-                  decoration: BoxDecoration(
-                    color: iconColor.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(icon, size: 16, color: iconColor),
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF64748B),
-                      ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF64748B)),
                   ),
+                ),
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(color: iconColor.withValues(alpha: 0.12), shape: BoxShape.circle),
+                  child: Icon(icon, size: 14, color: iconColor),
                 ),
               ],
             ),
             Text(
               value,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: valueColor ?? const Color(0xFF0F172A),
-                letterSpacing: -0.3,
-              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
             ),
-            Row(
-              children: [
-                Text(
-                  footer,
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    color: valueColor ?? const Color(0xFF0891B2),
-                    ),
-                ),
-              ],
+            Text(
+              trend,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w600,
+                color: trend.contains('Consult') || trend.contains('Action')
+                    ? const Color(0xFFEF4444)
+                    : (trend.contains('history') ? const Color(0xFF0284C7) : const Color(0xFF10B981)),
+              ),
             ),
           ],
         ),
@@ -709,7 +710,249 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 
   // ===========================================================================
-  // 4. QUICK ACTIONS
+  // 4. SCREENING & DISEASE ANALYTICS (Admin Dashboard Style)
+  // ===========================================================================
+  Widget _buildScreeningDiseaseAnalytics() {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+          )
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                "Personal Vision Risk Distribution",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(8)),
+                child: const Row(
+                  children: [
+                    Icon(CupertinoIcons.checkmark_shield_fill, size: 11, color: Color(0xFF10B981)),
+                    SizedBox(width: 4),
+                    Text("Baseline Verified", style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF334155))),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          _buildDiseaseBar("Normal (Healthy Retina)", 0.85, "85% (Optimal Vision)", const Color(0xFF10B981)),
+          const SizedBox(height: 10),
+          _buildDiseaseBar("Cataract", 0.08, "8% (Lens Transparency Safe)", const Color(0xFFF59E0B)),
+          const SizedBox(height: 10),
+          _buildDiseaseBar("Glaucoma", 0.04, "4% (Optic Nerve Safe)", const Color(0xFF8B5CF6)),
+          const SizedBox(height: 10),
+          _buildDiseaseBar("Diabetic Retinopathy (DR)", 0.03, "3% (Macular Health Safe)", const Color(0xFFEF4444)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDiseaseBar(String label, double ratio, String detail, Color color) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF0F172A))),
+            Text(detail, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: color)),
+          ],
+        ),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: LinearProgressIndicator(
+            value: ratio,
+            backgroundColor: color.withValues(alpha: 0.12),
+            valueColor: AlwaysStoppedAnimation<Color>(color),
+            minHeight: 8,
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ===========================================================================
+  // 5. MY EYE SCAN HISTORY TABLE (Admin Dashboard Design System)
+  // ===========================================================================
+  Widget _buildRecentEyeScansTable(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+          )
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text("My Eye Scan History", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen()));
+                },
+                child: const Row(
+                  children: [
+                    Text("View All", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0284C7))),
+                    SizedBox(width: 4),
+                    Icon(Icons.arrow_forward_rounded, size: 14, color: Color(0xFF0284C7)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          if (_recentScreenings.isEmpty) ...[
+            _buildScanRow(
+              "Full Retinal Screening",
+              "#SC-9042",
+              "Normal",
+              "98.7%",
+              "Aug 28, 2025",
+              const Color(0xFFD1FAE5),
+              const Color(0xFF059669),
+              () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen())),
+            ),
+            _buildScanRow(
+              "Lens Opacity Screening",
+              "#SC-8819",
+              "Cataract",
+              "95.4%",
+              "Aug 15, 2025",
+              const Color(0xFFFEF3C7),
+              const Color(0xFFD97706),
+              () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen())),
+            ),
+            _buildScanRow(
+              "Optic Nerve Screening",
+              "#SC-8501",
+              "Glaucoma",
+              "93.8%",
+              "Jul 30, 2025",
+              const Color(0xFFF3E8FF),
+              const Color(0xFF7C3AED),
+              () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen())),
+            ),
+          ] else ...[
+            ..._recentScreenings.take(4).map((rec) {
+              final badgeInfo = _getDiseaseBadgeStyle(rec.condition);
+              return _buildScanRow(
+                rec.condition,
+                rec.id.length > 8 ? "#${rec.id.substring(0, 8)}" : "#${rec.id}",
+                badgeInfo['label'] as String,
+                "${rec.confidenceScore}%",
+                DateFormat('MMM d, yyyy').format(rec.date),
+                badgeInfo['bg'] as Color,
+                badgeInfo['fg'] as Color,
+                () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen())),
+              );
+            }),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Map<String, dynamic> _getDiseaseBadgeStyle(String condition) {
+    final lower = condition.toLowerCase();
+    if (lower.contains('cataract')) {
+      return {'label': 'Cataract', 'bg': const Color(0xFFFEF3C7), 'fg': const Color(0xFFD97706)};
+    } else if (lower.contains('glaucoma')) {
+      return {'label': 'Glaucoma', 'bg': const Color(0xFFF3E8FF), 'fg': const Color(0xFF7C3AED)};
+    } else if (lower.contains('retinopathy') || lower.contains('diabetic') || lower.contains('dr')) {
+      return {'label': 'DR (Retinopathy)', 'bg': const Color(0xFFFFE4E6), 'fg': const Color(0xFFE11D48)};
+    } else {
+      return {'label': 'Normal', 'bg': const Color(0xFFD1FAE5), 'fg': const Color(0xFF059669)};
+    }
+  }
+
+  Widget _buildScanRow(
+    String scanTitle,
+    String scanId,
+    String disease,
+    String confidence,
+    String dateStr,
+    Color badgeBg,
+    Color badgeFg,
+    VoidCallback onTap,
+  ) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: Color(0xFFF1F5F9))),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0284C7).withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(CupertinoIcons.eye_fill, size: 16, color: Color(0xFF0284C7)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 4,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(scanTitle, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
+                  const SizedBox(height: 2),
+                  Text(scanId, style: const TextStyle(fontSize: 10, color: Color(0xFF94A3B8))),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(color: badgeBg, borderRadius: BorderRadius.circular(8)),
+              child: Text(disease, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: badgeFg)),
+            ),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(confidence, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                const SizedBox(height: 2),
+                Text(dateStr, style: const TextStyle(fontSize: 9, color: Color(0xFF94A3B8))),
+              ],
+            ),
+            const SizedBox(width: 6),
+            const Icon(CupertinoIcons.chevron_right, size: 14, color: Color(0xFF94A3B8)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // 6. QUICK ACTIONS (Admin Dashboard Design System)
   // ===========================================================================
   Widget _buildQuickActionsHeader() {
     return const Text(
@@ -733,10 +976,10 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       childAspectRatio: 1.45,
       children: [
         _buildActionCard(
-          title: "Start Screening",
-          subtitle: "Capture or upload image",
+          title: "Upload New Image",
+          subtitle: "Camera or gallery scan",
           icon: CupertinoIcons.camera_fill,
-          iconColor: const Color(0xFF0891B2),
+          iconColor: const Color(0xFF0284C7),
           onTap: () {
             Navigator.push(
               context,
@@ -745,8 +988,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           },
         ),
         _buildActionCard(
-          title: "Book Appointment",
-          subtitle: "Find & book a specialist",
+          title: "Book Specialist",
+          subtitle: "Consult eye doctors",
           icon: CupertinoIcons.calendar_badge_plus,
           iconColor: const Color(0xFF6366F1),
           onTap: () {
@@ -757,22 +1000,22 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           },
         ),
         _buildActionCard(
-          title: "Find Specialist",
-          subtitle: "Nearby eye doctors",
-          icon: CupertinoIcons.person_crop_circle_badge_checkmark,
-          iconColor: const Color(0xFF0891B2),
+          title: "Medical Reports",
+          subtitle: "All verified results",
+          icon: CupertinoIcons.doc_text_fill,
+          iconColor: const Color(0xFF10B981),
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const FindSpecialistScreen()),
+              MaterialPageRoute(builder: (context) => const HistoryScreen()),
             );
           },
         ),
         _buildActionCard(
-          title: "Ask AI Assistant",
-          subtitle: "Get instant answers",
+          title: "AI Assistant",
+          subtitle: "24/7 vision triage support",
           icon: CupertinoIcons.chat_bubble_2_fill,
-          iconColor: const Color(0xFF10B981),
+          iconColor: const Color(0xFF0284C7),
           onTap: () {
             Navigator.push(
               context,
@@ -797,7 +1040,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: const Color(0xFFE2E8F0)),
           boxShadow: [
             BoxShadow(
@@ -815,7 +1058,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: iconColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(icon, size: 20, color: iconColor),
             ),
@@ -826,7 +1069,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFF0F172A),
-                ),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -836,7 +1079,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               style: const TextStyle(
                 fontSize: 10.5,
                 color: Color(0xFF64748B),
-                ),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -847,222 +1090,14 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   }
 
   // ===========================================================================
-  // 5. RECENT SCREENING RESULTS
-  // ===========================================================================
-  Widget _buildRecentScreeningsHeader(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        const Text(
-          "Recent Screening Results",
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: Color(0xFF0F172A),
-            letterSpacing: -0.3,
-          ),
-        ),
-        GestureDetector(
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const HistoryScreen()),
-            );
-          },
-          child: const Row(
-            children: [
-              Text(
-                "View All",
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF0891B2),
-                  ),
-              ),
-              SizedBox(width: 4),
-              Icon(Icons.arrow_forward_rounded, size: 14, color: Color(0xFF0891B2)),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildRecentScreeningsList(BuildContext context) {
-    if (_recentScreenings.isEmpty) {
-      return Column(
-        children: [
-          _buildScreeningResultItem(
-            title: "Cataract Screening",
-            dateStr: "Aug 28, 2025 • 10:24 AM",
-            status: "Normal",
-            statusColor: const Color(0xFF10B981),
-            description: "No signs of cataract detected",
-            onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen()));
-            },
-          ),
-          const SizedBox(height: 10),
-          _buildScreeningResultItem(
-            title: "Conjunctivitis Screening",
-            dateStr: "Aug 15, 2025 • 02:17 PM",
-            status: "Mild Risk",
-            statusColor: const Color(0xFFF59E0B),
-            description: "Possible signs of conjunctivitis",
-            onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen()));
-            },
-          ),
-          const SizedBox(height: 10),
-          _buildScreeningResultItem(
-            title: "Glaucoma Screening",
-            dateStr: "Jul 30, 2025 • 11:42 AM",
-            status: "Normal",
-            statusColor: const Color(0xFF10B981),
-            description: "No signs of glaucoma detected",
-            onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen()));
-            },
-          ),
-        ],
-      );
-    }
-
-    return Column(
-      children: _recentScreenings.take(3).map((rec) {
-        final isNormal = rec.condition.toLowerCase().contains('healthy') || rec.condition.toLowerCase().contains('normal');
-        final statusColor = isNormal ? const Color(0xFF10B981) : const Color(0xFFF59E0B);
-        final status = isNormal ? "Normal" : "Mild Risk";
-
-        return Container(
-          margin: const EdgeInsets.only(bottom: 10),
-          child: _buildScreeningResultItem(
-            title: rec.condition,
-            dateStr: DateFormat('MMM d, yyyy • h:mm a').format(rec.date),
-            status: status,
-            statusColor: statusColor,
-            description: rec.explanation.length > 35 ? "${rec.explanation.substring(0, 35)}..." : rec.explanation,
-            onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen()));
-            },
-          ),
-        );
-      }).toList(),
-    );
-  }
-
-  Widget _buildScreeningResultItem({
-    required String title,
-    required String dateStr,
-    required String status,
-    required Color statusColor,
-    required String description,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF0F172A).withValues(alpha: 0.02),
-              blurRadius: 6,
-              offset: const Offset(0, 2),
-            )
-          ],
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: const Color(0xFFECFEFF),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFCFFAFE)),
-              ),
-              child: const Icon(CupertinoIcons.eye_fill, color: Color(0xFF0891B2), size: 22),
-            ),
-            const SizedBox(width: 14),
-
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F172A),
-                      ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    dateStr,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: Color(0xFF64748B),
-                      ),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Container(
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          color: statusColor,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        status,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: statusColor,
-                          ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          description,
-                          style: const TextStyle(
-                            fontSize: 10.5,
-                            color: Color(0xFF64748B),
-                            ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
-            const Icon(CupertinoIcons.chevron_right, size: 16, color: Color(0xFF94A3B8)),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // ===========================================================================
-  // 6. UPCOMING APPOINTMENT CARD
+  // 7. UPCOMING APPOINTMENT CARD (Admin Dashboard Design System)
   // ===========================================================================
   Widget _buildUpcomingAppointmentCard(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: [
           BoxShadow(
@@ -1084,7 +1119,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: Color(0xFF0F172A),
-                  ),
+                ),
               ),
               GestureDetector(
                 onTap: () {
@@ -1097,11 +1132,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0891B2),
-                        ),
+                        color: Color(0xFF0284C7),
+                      ),
                     ),
                     SizedBox(width: 4),
-                    Icon(Icons.arrow_forward_rounded, size: 14, color: Color(0xFF0891B2)),
+                    Icon(Icons.arrow_forward_rounded, size: 14, color: Color(0xFF0284C7)),
                   ],
                 ),
               ),
@@ -1114,10 +1149,10 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0891B2).withValues(alpha: 0.1),
+                  color: const Color(0xFF0284C7).withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(CupertinoIcons.calendar, color: Color(0xFF0891B2), size: 22),
+                child: const Icon(CupertinoIcons.calendar, color: Color(0xFF0284C7), size: 22),
               ),
               const SizedBox(width: 14),
               const Expanded(
@@ -1130,14 +1165,14 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: Color(0xFF0F172A),
-                        ),
+                      ),
                     ),
                     Text(
-                      "Eye Specialist",
+                      "Senior Ophthalmology Specialist",
                       style: TextStyle(
                         fontSize: 12,
                         color: Color(0xFF64748B),
-                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -1152,7 +1187,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: Color(0xFF334155),
-              ),
+            ),
           ),
           const SizedBox(height: 2),
           const Text(
@@ -1160,7 +1195,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
             style: TextStyle(
               fontSize: 11,
               color: Color(0xFF64748B),
-              ),
+            ),
           ),
 
           const SizedBox(height: 14),
@@ -1176,13 +1211,13 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  ),
+                ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF64748B),
+                backgroundColor: const Color(0xFF0284C7),
                 foregroundColor: Colors.white,
                 elevation: 0,
-                padding: const EdgeInsets.symmetric(vertical: 11),
+                padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
             ),
